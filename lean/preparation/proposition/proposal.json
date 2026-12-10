@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $n,k,j$ with $0\\le k\\le n$ and $j\\ge 0$, let $R^{(j)}_{n,k}$ count binary words of length $n$ with exactly $k$ ones and at most $j$ ascents. An ascent is an adjacent $01$. Use the binomial expression from Theorem 19,\n\n$$\nR^{(j)}_{n,k}=\\sum_{r=0}^{j}\\binom{k}{r}\\binom{n-k}{r}.\n$$\n\nand set $R^{(j)}_{n,k}=0$ off this domain. Binomial coefficients with lower index larger than the nonnegative upper index are zero.",
+      "id": "rascal-number",
+      "lean_fragment": "def gibbsMiceliRascalNumber (n k j : ℤ) : ℤ :=\n  if 0 ≤ j ∧ 0 ≤ k ∧ k ≤ n then\n    ∑ r ∈ Finset.range (j.toNat + 1), (k.toNat.choose r : ℤ) * ((n - k).toNat.choose r : ℤ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The amended conjecture asks for a single function $E\\colon\\mathbb{Z}^3\\to\\mathbb{N}$, where $\\mathbb{N}$ includes zero, satisfying all of the following.",
+      "id": "single-correction",
+      "lean_fragment": "∃ E : ℤ → ℤ → ℤ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 2$, $0\\le k\\le n$, and $j\\ge 0$, the product identity holds.\n\n$$\nR^{(j)}_{n,k}R^{(j)}_{n-2,k-1}\n=R^{(j)}_{n-1,k}R^{(j)}_{n-1,k-1}+E(n,k,j).\n$$",
+      "id": "triangle-product",
+      "lean_fragment": "(∀ n k j : ℤ, 2 ≤ n → 0 ≤ k → k ≤ n → 0 ≤ j →\n      R n k j * R (n - 2) (k - 1) j =\n        R (n - 1) k j * R (n - 1) (k - 1) j + (E n k j : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 2$ and $j\\ge 0$, both endpoint denominators $R^{(j)}_{n-2,-1}$ and $R^{(j)}_{n-2,n-1}$ vanish, and $E(n,0,j)=E(n,n,j)=0$.",
+      "id": "endpoints",
+      "lean_fragment": "(∀ n j : ℤ, 2 ≤ n → 0 ≤ j →\n      R (n - 2) (-1) j = 0 ∧ R (n - 2) (n - 1) j = 0 ∧\n        E n 0 j = 0 ∧ E n n j = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k<n$ and $j\\ge 0$, the denominator is positive and the quotient holds over $\\mathbb{Q}$.\n\n$$\nR^{(j)}_{n,k}\n=\\frac{R^{(j)}_{n-1,k}R^{(j)}_{n-1,k-1}+E(n,k,j)}\n       {R^{(j)}_{n-2,k-1}}.\n$$",
+      "id": "interior-quotient",
+      "lean_fragment": "(∀ n k j : ℤ, 1 ≤ k → k < n → 0 ≤ j →\n      0 < R (n - 2) (k - 1) j ∧\n      (R n k j : ℚ) =\n        ((R (n - 1) k j : ℚ) * (R (n - 1) (k - 1) j : ℚ) + (E n k j : ℚ)) /\n          (R (n - 2) (k - 1) j : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On that same interior domain, the correction is given by the following formula with the factor $k(n-k)$ cleared.\n\n$$\nk(n-k)E(n,k,j)\n=\\sum_{0\\le r<s\\le j}(s-r)^2\n  \\binom{k}{r}\\binom{k}{s}\\binom{n-k}{r}\\binom{n-k}{s}.\n$$",
+      "id": "weighted-closed-form",
+      "lean_fragment": "(∀ n k j : ℤ, 1 ≤ k → k < n → 0 ≤ j →\n      0 < R (n - 2) (k - 1) j ∧\n      (R n k j : ℚ) =\n        ((R (n - 1) k j : ℚ) * (R (n - 1) (k - 1) j : ℚ) + (E n k j : ℚ)) /\n          (R (n - 2) (k - 1) j : ℚ) ∧\n      k * (n - k) * (E n k j : ℤ) =\n        ∑ s ∈ Finset.range (j.toNat + 1), ∑ r ∈ Finset.range s,\n          ((s : ℤ) - r) ^ 2 * (k.toNat.choose r : ℤ) * (k.toNat.choose s : ℤ) *\n            ((n - k).toNat.choose r : ℤ) * ((n - k).toNat.choose s : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k<n$ and $j\\ge 1$, one has $E(n,k,j)>0$.",
+      "id": "positive-interior-correction",
+      "lean_fragment": "(∀ n k j : ℤ, 1 ≤ k → k < n → 1 ≤ j → 0 < E n k j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At cutoff $j=0$, one has $E(n,k,0)=0$ for all integers $n,k$.",
+      "id": "zero-cutoff",
+      "lean_fragment": "(∀ n k : ℤ, E n k 0 = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b004b0be58f82d89c90f98bd1a3060294e7bc896",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the product equation on the entire triangle, the rational quotient on the interior, and a weighted binomial formula with its sign and cutoff conditions. TrureTuring supplies one natural-valued witness for all five conjuncts.",
+      "credit": "Amelia Gibbs and Brian K. Miceli posed Conjecture 25 and the closed-form follow-up in the 2024 journal paper. TrureTuring supplies the amendment and its formal proof at the pinned GibbsMiceliRascal.result declaration.",
+      "motivation": "The generalized Rascal triangle records binary words with a cutoff on ascents. Gibbs and Miceli ask for a multiplicative recurrence that relates each entry to three earlier entries and gives a closed form for the correction.",
+      "statement": "For integers $n,k,j$ with $0\\le k\\le n$ and $j\\ge 0$, let $R^{(j)}_{n,k}$ count binary words of length $n$ with exactly $k$ ones and at most $j$ ascents. An ascent is an adjacent $01$. Use the binomial expression from Theorem 19,\n\n$$\nR^{(j)}_{n,k}=\\sum_{r=0}^{j}\\binom{k}{r}\\binom{n-k}{r}.\n$$\n\nand set $R^{(j)}_{n,k}=0$ off this domain. Binomial coefficients with lower index larger than the nonnegative upper index are zero.\n\nConjecture 25 asks for a natural-valued correction $E$ in a quotient with denominator $R^{(j)}_{n-2,k-1}$. The printed range includes $k=0$ and $k=n$, where the denominator vanishes. The amended conjecture asks for a single function $E\\colon\\mathbb{Z}^3\\to\\mathbb{N}$, where $\\mathbb{N}$ includes zero, satisfying all of the following.\n\nFor $n\\ge 2$, $0\\le k\\le n$, and $j\\ge 0$, the product identity holds.\n\n$$\nR^{(j)}_{n,k}R^{(j)}_{n-2,k-1}\n=R^{(j)}_{n-1,k}R^{(j)}_{n-1,k-1}+E(n,k,j).\n$$\n\nFor $n\\ge 2$ and $j\\ge 0$, both endpoint denominators $R^{(j)}_{n-2,-1}$ and $R^{(j)}_{n-2,n-1}$ vanish, and $E(n,0,j)=E(n,n,j)=0$.\n\nFor $1\\le k<n$ and $j\\ge 0$, the denominator is positive and the quotient holds over $\\mathbb{Q}$.\n\n$$\nR^{(j)}_{n,k}\n=\\frac{R^{(j)}_{n-1,k}R^{(j)}_{n-1,k-1}+E(n,k,j)}\n       {R^{(j)}_{n-2,k-1}}.\n$$\n\nOn that same interior domain, the correction is given by the following formula with the factor $k(n-k)$ cleared.\n\n$$\nk(n-k)E(n,k,j)\n=\\sum_{0\\le r<s\\le j}(s-r)^2\n  \\binom{k}{r}\\binom{k}{s}\\binom{n-k}{r}\\binom{n-k}{s}.\n$$\n\nFor $1\\le k<n$ and $j\\ge 1$, one has $E(n,k,j)>0$. At cutoff $j=0$, one has $E(n,k,0)=0$ for all integers $n,k$.",
+      "title": "Gibbs–Miceli’s amended recurrence for generalized Rascal numbers"
+    },
+    "zh": {
+      "contribution": "形式化陈述在整个三角形上使用乘积恒等式，在内部使用有理商式，并给出修正项的加权二项式闭式、符号与截断条件。TrureTuring 用同一个自然数值函数证明全部五项。",
+      "credit": "阿米莉娅·吉布斯与布赖恩·K. 米切利在 2024 年期刊论文中提出猜想 25 及其后的闭式问题。修正版和完整形式化解答见 TrureTuring 固定版本的 GibbsMiceliRascal.result。",
+      "motivation": "广义拉斯卡尔三角形按上升次数的上限计数二元词。吉布斯与米切利询问能否用同一截断参数下的三个较早位置和一个自然数修正项建立乘法递推，并给出修正项的闭式。",
+      "statement": "对满足 $0\\le k\\le n$、$j\\ge 0$ 的整数 $n,k,j$，令广义拉斯卡尔数 $R^{(j)}_{n,k}$ 为长度为 $n$、恰含 $k$ 个 $1$ 且至多有 $j$ 处上升的二元词的个数。上升指相邻的 $01$。定理 19 给出二项式和\n\n$$\nR^{(j)}_{n,k}=\\sum_{r=0}^{j}\\binom{k}{r}\\binom{n-k}{r}.\n$$\n\n在上述范围之外令 $R^{(j)}_{n,k}=0$。二项式系数的下标大于非负上标时取零。\n\n猜想 25 要求在分母为 $R^{(j)}_{n-2,k-1}$ 的商式中加上一个自然数值修正项 $E$。原文范围包含 $k=0$ 和 $k=n$，这两处的分母为零。修正版要求存在同一个函数 $E\\colon\\mathbb{Z}^3\\to\\mathbb{N}$ 满足下列各项，其中 $\\mathbb{N}$ 包含零。\n\n当 $n\\ge 2$、$0\\le k\\le n$、$j\\ge 0$ 时，成立乘积恒等式\n\n$$\nR^{(j)}_{n,k}R^{(j)}_{n-2,k-1}\n=R^{(j)}_{n-1,k}R^{(j)}_{n-1,k-1}+E(n,k,j).\n$$\n\n当 $n\\ge 2$、$j\\ge 0$ 时，两端的分母 $R^{(j)}_{n-2,-1}$、$R^{(j)}_{n-2,n-1}$ 均为零，而且 $E(n,0,j)=E(n,n,j)=0$。\n\n当 $1\\le k<n$、$j\\ge 0$ 时，分母为正，下列商式在 $\\mathbb{Q}$ 中成立。\n\n$$\nR^{(j)}_{n,k}\n=\\frac{R^{(j)}_{n-1,k}R^{(j)}_{n-1,k-1}+E(n,k,j)}\n       {R^{(j)}_{n-2,k-1}}.\n$$\n\n在同一内部范围，修正项满足下列去分母公式。\n\n$$\nk(n-k)E(n,k,j)\n=\\sum_{0\\le r<s\\le j}(s-r)^2\n  \\binom{k}{r}\\binom{k}{s}\\binom{n-k}{r}\\binom{n-k}{s}.\n$$\n\n当 $1\\le k<n$、$j\\ge 1$ 时，$E(n,k,j)>0$。当截断参数 $j=0$ 时，对所有整数 $n,k$ 都有 $E(n,k,0)=0$。",
+      "title": "吉布斯–米切利广义拉斯卡尔数的修正递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102339-BD18-GibbsMiceliAmendedRascalRecurrence",
+  "review_scope": {
+    "boundary_cases": "At k = 0 and k = n the two denominator subscripts leave row n−2, so the product law has zero correction there. At j = 0 the count on the triangle is one and the weighted pair range is empty. The last conjunct quantifies over all signed n and k at this cutoff.",
+    "correspondence": {
+      "conclusion": "One function from triples of integers to natural numbers satisfies the product equation, both endpoint conditions, the interior positive denominator, rational quotient and scaled formula, strict positivity for positive interior cutoffs, and zero correction at cutoff zero for all signed pairs.",
+      "correspondence": "The README excerpts anchor the count, the single witness and the five Lean conjuncts. The quotient and weighted formula both belong to the interior conjunct. Finset.range (j.toNat + 1) and Finset.range s give exactly 0 ≤ r < s ≤ j, and the equation casts E to integers before multiplying by k(n−k).",
+      "definitions": "Section 5, pp. 14–15, defines the entries by length, number of ones and at most j ascents. Theorem 18 provides edge and off-triangle conventions, and the proof of Theorem 19 gives a sum with lower index r in both coefficients. The frozen definition totals the count by zero outside the guarded domain.",
+      "hypotheses": "All three indices are integers. The product and endpoint clauses start at row two. The interior clauses require 1 ≤ k < n, which implies 2 ≤ n. The product, endpoints, quotient and explicit formula admit j = 0, while strict positivity assumes 1 ≤ j.",
+      "reviewer": "site-review-vpLovHWmP-vhYZ0ov8b-MT27_n6QNCxyOETH-4NI3Ns",
+      "scope": "The printed endpoint quotient has zero denominators. The frozen statement follows the archived amendment, which retains those endpoints in product form and extends to cutoff zero. The immediately ensuing request for a closed form is included. Gregory–Kronholm–White Conjecture 7.5 is the row-sum statement given as Corollary 21 on p. 17.",
+      "source_statement": "Gibbs and Miceli, JIS 27 (2024), article 24.8.2, §5, p. 20, Conjecture 25 and the ensuing paragraph, ask for a natural-valued correction in a quotient on 2 ≤ n, 0 ≤ k ≤ n and 1 ≤ j, then ask for its closed form."
+    },
+    "dependencies": "The count and totalization are declared in Target.lean using Mathlib Nat.choose and Finset. Theorem 19 identifies the binomial sum and Theorem 18 supplies the boundary convention. The separate proof citation gives the witness and all conjuncts at pinned TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The count is integer-valued after casting the natural binomial coefficients. E has three signed integer arguments and values in the natural numbers including zero. The sum indices are natural, the products and scaled formula are integer identities, and the quotient is a rational equality.",
+    "nonvacuity": "Row n = 2 contains both endpoints and the interior k = 1. Its interior denominator is the entry R at row and column zero, whose r = 0 contribution is one. At j = 1 the weighted sum includes the nonzero pair (0,1).",
+    "preparer": "site-publication-b004b0be58f82d89c90f98bd1a3060294e7bc896",
+    "reviewer": "site-review-vpLovHWmP-vhYZ0ov8b-MT27_n6QNCxyOETH-4NI3Ns",
+    "source_sha256": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9",
+    "target_digest": "e45770de6a86316a9c062d8777ecd28616df3927ab53e54c8dc402a307ba5ab3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amelia Gibbs",
+      "Brian K. Miceli"
+    ],
+    "locator": "§5, Conjecture 25 and the closing paragraph, printed p. 20 (PDF p. 20).",
+    "path": "README.md",
+    "prior_credit": "Amelia Gibbs and Brian K. Miceli posed the quotient recurrence in Conjecture 25 and asked for a closed form for the correction in the ensuing paragraph. The fixed TrureTuring declaration proves the amended product identity on the triangle, the rational quotient in the interior, and the explicit formula with the stated boundary and cutoff properties.",
+    "revision": "b004b0be58f82d89c90f98bd1a3060294e7bc896",
+    "sha256": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9"
+  },
+  "source_digest": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9",
+  "sources": {
+    "README.md": {
+      "sha256": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The generalized Rascal number from the binomial sum in Theorem 19. -/\ndef gibbsMiceliRascalNumber (n k j : ℤ) : ℤ :=\n  if 0 ≤ j ∧ 0 ≤ k ∧ k ≤ n then\n    ∑ r ∈ Finset.range (j.toNat + 1), (k.toNat.choose r : ℤ) * ((n - k).toNat.choose r : ℤ)\n  else 0\n\n/-- Conjecture 25 with a product identity on the full triangle and a quotient in the interior. -/\ndef wishpool_target_prop : Prop :=\n  let R := gibbsMiceliRascalNumber\n  ∃ E : ℤ → ℤ → ℤ → ℕ,\n    (∀ n k j : ℤ, 2 ≤ n → 0 ≤ k → k ≤ n → 0 ≤ j →\n      R n k j * R (n - 2) (k - 1) j =\n        R (n - 1) k j * R (n - 1) (k - 1) j + (E n k j : ℤ)) ∧\n    (∀ n j : ℤ, 2 ≤ n → 0 ≤ j →\n      R (n - 2) (-1) j = 0 ∧ R (n - 2) (n - 1) j = 0 ∧\n        E n 0 j = 0 ∧ E n n j = 0) ∧\n    (∀ n k j : ℤ, 1 ≤ k → k < n → 0 ≤ j →\n      0 < R (n - 2) (k - 1) j ∧\n      (R n k j : ℚ) =\n        ((R (n - 1) k j : ℚ) * (R (n - 1) (k - 1) j : ℚ) + (E n k j : ℚ)) /\n          (R (n - 2) (k - 1) j : ℚ) ∧\n      k * (n - k) * (E n k j : ℤ) =\n        ∑ s ∈ Finset.range (j.toNat + 1), ∑ r ∈ Finset.range s,\n          ((s : ℤ) - r) ^ 2 * (k.toNat.choose r : ℤ) * (k.toNat.choose s : ℤ) *\n            ((n - k).toNat.choose r : ℤ) * ((n - k).toNat.choose s : ℤ)) ∧\n    (∀ n k j : ℤ, 1 ≤ k → k < n → 1 ≤ j → 0 < E n k j) ∧\n    (∀ n k : ℤ, E n k 0 = 0)\n",
+    "state": "preparing",
+    "target_digest": "e45770de6a86316a9c062d8777ecd28616df3927ab53e54c8dc402a307ba5ab3"
+  },
+  "target_id": "proposition"
+}
