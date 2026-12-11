@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero extension covers off-triangle indices and negative cutoffs. At j = 0 the sum includes r = 0, and coefficients vanish when r exceeds the upper index.",
+      "clause": "rascal-number",
+      "conclusion": "The guard returns the inclusive sum of choose(k,r) times choose(n−k,r). The other branch returns integer zero as specified in the README.",
+      "definitions": "The §5 binary-word count uses exactly k ones and at most j adjacent 01 pairs. The binomial expression casts both natural coefficients into the integers.",
+      "dependencies": "Theorem 18 gives the triangle convention. The proof of Theorem 19 resolves the printed r and i mismatch. Lean uses Mathlib Nat.choose and a finite range.",
+      "hypotheses": "The guarded branch requires 0 ≤ j, 0 ≤ k and k ≤ n, which also makes n−k nonnegative so its natural conversion is exact.",
+      "nonvacuity": "For n = k = j = 0 the guard holds and the count is one, representing the empty word and the r = 0 binomial term.",
+      "quantifiers": "The definition takes three signed integer indices n, k and j. On its guarded branch the sum runs over all natural r from zero through j.",
+      "scope_and_credit": "The count is Gibbs and Miceli's definition in §5. The frozen statement uses the intended common summation index from their proof and fixes the signed-domain totalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural-number zero is an admissible value. The endpoint and cutoff-zero conjuncts require it at their respective inputs.",
+      "clause": "single-correction",
+      "conclusion": "There exists a natural-valued E whose evaluations meet the product, endpoint, interior, strict-positivity and zero-cutoff obligations jointly.",
+      "definitions": "The type ℤ → ℤ → ℤ → ℕ is the curried representation of one function on ℤ³ with values among zero and the positive integers.",
+      "dependencies": "Target.lean binds the count as R before introducing E. Integer and rational casts of E occur only in the conjuncts that use those codomains.",
+      "hypotheses": "The domain of the witness is all signed triples. Individual hypotheses on rows, columns and cutoffs occur inside the existential proposition.",
+      "nonvacuity": "One witness must serve the edge and interior inputs in the same row, for example the three columns of row two at cutoff one.",
+      "quantifiers": "The existential over E precedes all five universal conjuncts, so a single function must satisfy every admissible triple and every cutoff-zero pair.",
+      "scope_and_credit": "Conjecture 25 gives the natural codomain and the function on three integer indices. The coordinated obligations are those of the archived amendment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the column k−1 is negative. At k = n the corresponding column lies beyond row n−2. One parent is off the triangle at each edge.",
+      "clause": "triangle-product",
+      "conclusion": "The product of the current entry and the earlier denominator entry equals the product of the parents plus E, with the same subscript shifts and the same addition sign as in the README.",
+      "definitions": "The factor multiplying the current entry is R at row n−2 and column k−1. The right side uses the two row n−1 parents and the integer cast of E.",
+      "dependencies": "The product law uses the integer-valued guarded count, integer operations and the natural-to-integer cast of the same E.",
+      "hypotheses": "The chained triangle bound is represented by two separate integer inequalities. The product identity includes j = 0 and both endpoint columns.",
+      "nonvacuity": "The smallest permitted row is two. Its admissible columns are zero, one and two, so the quantified identity covers actual edge and interior inputs.",
+      "quantifiers": "For each integer triple with row at least two, 0 ≤ k ≤ n and nonnegative j, the same existential witness is evaluated at n, k and j.",
+      "scope_and_credit": "Gibbs and Miceli motivate the recurrence by their quotient on p. 20. The full-triangle product and allowance for j = 0 come from the amendment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left denominator has a negative column. The right denominator has column greater than its row. Both arguments are outside the guard of the count.",
+      "clause": "endpoints",
+      "conclusion": "Both denominator entries are zero and each of the two endpoint values of the shared natural-valued correction is zero.",
+      "definitions": "Substituting k = 0 and k = n gives columns −1 and n−1 of row n−2. The two edge correction values are E(n,0,j) and E(n,n,j).",
+      "dependencies": "The off-triangle zero convention in Theorem 18 and the guarded count give the denominator values. The product identity fixes the two edge correction values.",
+      "hypotheses": "This clause fixes the two endpoint columns directly and uses exactly the row and cutoff bounds from the product identity.",
+      "nonvacuity": "For n = 2 the denominator entries are in row zero at columns −1 and 1, so the edge conditions already apply in the first recurrence row.",
+      "quantifiers": "For every signed pair n, j with 2 ≤ n and 0 ≤ j, both edge substitutions give the four equalities in a single conjunction.",
+      "scope_and_credit": "Theorem 18 provides the zero-extension convention. The endpoint product treatment and the zero correction clauses are specified by the amendment to Conjecture 25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first interior position n = 2, k = 1 the denominator is R(0,0,j) = 1. At j = 0 the denominator also equals one throughout the interior.",
+      "clause": "interior-quotient",
+      "conclusion": "Lean requires 0 < R(n−2,k−1,j) and identifies R(n,k,j) with the rational quotient with the numerator and denominator displayed in the README.",
+      "definitions": "The denominator is R at row n−2 and column k−1, and the numerator is the product of the two row n−1 parents plus E. All entries in the quotient are cast to ℚ.",
+      "dependencies": "This quotient uses the same guarded count and witness as the product. The casting to ℚ preserves the integer quantities and gives ordinary rational division with positive denominator.",
+      "hypotheses": "The interior inequalities imply n ≥ 2 and 0 ≤ k−1 ≤ n−2. The cutoff is nonnegative, so the denominator count is in the guarded triangle.",
+      "nonvacuity": "The r = 0 term contributes one to each interior denominator count, and the remaining binomial terms are nonnegative.",
+      "quantifiers": "For every signed triple with 1 ≤ k < n and 0 ≤ j, the witness must satisfy denominator positivity and the rational quotient at that triple.",
+      "scope_and_credit": "The quotient and numerator terms come from Conjecture 25 on p. 20. The interior restriction, explicit positivity and the cutoff-zero case are part of the amendment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j = 0 there are no ordered pairs with r < s. Coefficients vanish beyond their upper indices, so larger cutoffs still use the same formula.",
+      "clause": "weighted-closed-form",
+      "conclusion": "The product k(n−k)E(n,k,j) equals the indicated weighted integer sum. The positive scale factor makes this a closed formula for the correction over the interior.",
+      "definitions": "The integer scale factor is k times n−k. Each summand uses the squared integer difference s−r and the four coefficients for upper indices k and n−k at lower indices r and s.",
+      "dependencies": "The formula uses Mathlib natural binomial coefficients and the two finite ranges. The fixed TrureTuring result gives the explicit weighted correction at lines 278–281.",
+      "hypotheses": "The inherited conditions are 1 ≤ k < n and 0 ≤ j. They ensure both upper binomial arguments and j convert to naturals without loss and the scale factor is positive.",
+      "nonvacuity": "The triple (2,1,1) includes exactly the pair (0,1), with all four binomial coefficients equal to one and a positive scale factor.",
+      "quantifiers": "For all signed triples on the same interior as the quotient, the nested natural ranges contain exactly the pairs 0 ≤ r < s ≤ j.",
+      "scope_and_credit": "Gibbs and Miceli ask for a closed form in the paragraph after Conjecture 25. The displayed weighted sum is the formula established in the fixed TrureTuring amendment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge clauses set E to zero at k = 0 and k = n. The last clause sets E to zero at j = 0, so neither case is in the strict range.",
+      "clause": "positive-interior-correction",
+      "conclusion": "The correction is strictly positive at every such interior input, matching the inequality E(n,k,j) > 0 in the frozen statement.",
+      "definitions": "The strict inequality compares E(n,k,j) to natural-number zero, since the witness has values in ℕ.",
+      "dependencies": "The strict sign is part of the same fixed theorem at line 282. It concerns the natural-valued witness used in the product and closed formula.",
+      "hypotheses": "The column lies strictly inside the triangle and the cutoff is positive. This clause uses the paper's positive cutoff bound for its strict conclusion.",
+      "nonvacuity": "The pair (0,1) appears in the closed formula at j ≥ 1, with positive binomial factors whenever 1 ≤ k < n.",
+      "quantifiers": "For every signed triple with 1 ≤ k < n and 1 ≤ j, the positivity clause applies to the same witness at n, k and j.",
+      "scope_and_credit": "The paper asks for a natural-valued correction and a closed form. The assertion of strict interior positivity is a feature of the amendment proved by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interior pair range is empty at cutoff zero. The endpoint constraints and the last conjunct agree, while the last conjunct also covers off-triangle pairs.",
+      "clause": "zero-cutoff",
+      "conclusion": "The witness must satisfy E(n,k,0) = 0 uniformly for all integer pairs, including every edge, interior position and off-triangle pair.",
+      "definitions": "E(n,k,0) is the value of the same natural-valued correction at the zero cutoff, including on triples outside the triangle.",
+      "dependencies": "The fixed witness is zero outside the interior guard. In the guarded branch at cutoff zero its pair sum is empty, as used in the fixed result.",
+      "hypotheses": "The only restriction is the fixed cutoff j = 0. The broad quantification in the English and Chinese statements matches the Lean type.",
+      "nonvacuity": "The assertion applies to ordinary interior inputs and to signed pairs such as n = −1 and k = 0, exercising the quantified domain explicitly.",
+      "quantifiers": "The last conjunct ranges over every pair of signed integers n and k, with cutoff fixed to zero and with no bounds on the pair.",
+      "scope_and_credit": "Theorem 18 records the in-triangle entry values at cutoff zero. The uniform zero value for the correction is the final clause of the archived amendment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "439f4267772d087768dd5ad2e6621f655d657ca8fbaa7c783d46ebc3c1f07df4",
+  "repository": "lean4human/L4H-20261210-102339-BD18-GibbsMiceliAmendedRascalRecurrence",
+  "reviewer_operation": "site-review-vpLovHWmP-vhYZ0ov8b-MT27_n6QNCxyOETH-4NI3Ns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the guarded Rascal count, a single natural-valued witness, and all five conjuncts of the amended proposition. The journal's Conjecture 25 on p. 20 fixes the three offsets, the plus sign, the witness type and the original positive cutoff. Its following paragraph asks for the closed form. Theorem 18 on p. 15 supplies the edge convention and Theorem 19 on p. 16 gives the intended binomial count when both lower indices use the summation variable. The frozen product replaces undefined endpoint division, the interior quotient preserves the printed recurrence on its defined domain, and the weighted sum, strict positivity and cutoff-zero conditions agree with the fixed TrureTuring amendment. The distinct row-sum conjecture is addressed as Corollary 21 on p. 17.",
+  "source_digest": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "加权和确定乘法递推在每一内部位置的修正项。两端的恒等式给出除法无定义处的递推形式。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 and k = n the two denominator subscripts leave row n−2, so the product law has zero correction there. At j = 0 the count on the triangle is one and the weighted pair range is empty. The last conjunct quantifies over all signed n and k at this cutoff.",
+        "correspondence": {
+          "conclusion": "One function from triples of integers to natural numbers satisfies the product equation, both endpoint conditions, the interior positive denominator, rational quotient and scaled formula, strict positivity for positive interior cutoffs, and zero correction at cutoff zero for all signed pairs.",
+          "correspondence": "The README excerpts anchor the count, the single witness and the five Lean conjuncts. The quotient and weighted formula both belong to the interior conjunct. Finset.range (j.toNat + 1) and Finset.range s give exactly 0 ≤ r < s ≤ j, and the equation casts E to integers before multiplying by k(n−k).",
+          "definitions": "Section 5, pp. 14–15, defines the entries by length, number of ones and at most j ascents. Theorem 18 provides edge and off-triangle conventions, and the proof of Theorem 19 gives a sum with lower index r in both coefficients. The frozen definition totals the count by zero outside the guarded domain.",
+          "hypotheses": "All three indices are integers. The product and endpoint clauses start at row two. The interior clauses require 1 ≤ k < n, which implies 2 ≤ n. The product, endpoints, quotient and explicit formula admit j = 0, while strict positivity assumes 1 ≤ j.",
+          "reviewer": "site-review-vpLovHWmP-vhYZ0ov8b-MT27_n6QNCxyOETH-4NI3Ns",
+          "scope": "The printed endpoint quotient has zero denominators. The frozen statement follows the archived amendment, which retains those endpoints in product form and extends to cutoff zero. The immediately ensuing request for a closed form is included. Gregory–Kronholm–White Conjecture 7.5 is the row-sum statement given as Corollary 21 on p. 17.",
+          "source_statement": "Gibbs and Miceli, JIS 27 (2024), article 24.8.2, §5, p. 20, Conjecture 25 and the ensuing paragraph, ask for a natural-valued correction in a quotient on 2 ≤ n, 0 ≤ k ≤ n and 1 ≤ j, then ask for its closed form."
+        },
+        "dependencies": "The count and totalization are declared in Target.lean using Mathlib Nat.choose and Finset. Theorem 19 identifies the binomial sum and Theorem 18 supplies the boundary convention. The separate proof citation gives the witness and all conjuncts at pinned TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The count is integer-valued after casting the natural binomial coefficients. E has three signed integer arguments and values in the natural numbers including zero. The sum indices are natural, the products and scaled formula are integer identities, and the quotient is a rational equality.",
+        "evidence": {
+          "audit_sha256": "c50c49a556790353e30e5862f942deb2e9fe494d86daaa3dc351a839b5fee4a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "439f4267772d087768dd5ad2e6621f655d657ca8fbaa7c783d46ebc3c1f07df4"
+        },
+        "nonvacuity": "Row n = 2 contains both endpoints and the interior k = 1. Its interior denominator is the entry R at row and column zero, whose r = 0 contribution is one. At j = 1 the weighted sum includes the nonzero pair (0,1).",
+        "preparer": "site-publication-b004b0be58f82d89c90f98bd1a3060294e7bc896",
+        "reviewer": "site-review-vpLovHWmP-vhYZ0ov8b-MT27_n6QNCxyOETH-4NI3Ns",
+        "source_sha256": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9",
+        "target_digest": "e45770de6a86316a9c062d8777ecd28616df3927ab53e54c8dc402a307ba5ab3"
+      },
       "source": {
         "authors": [
           "Amelia Gibbs",
@@ -35,7 +59,7 @@
         "revision": "b004b0be58f82d89c90f98bd1a3060294e7bc896",
         "sha256": "412444e9ccb62f33e5db5010821bb1183e4eeab716a4489ddd9c62400a8536b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e45770de6a86316a9c062d8777ecd28616df3927ab53e54c8dc402a307ba5ab3"
     }
   }
